@@ -1,0 +1,23 @@
+<?php
+include 'db_config.php';
+
+// البيانات التي ستستخدمها للدخول
+$username = 'admin';
+$password = '123456'; 
+$role = 'teacher';
+
+// تشفير كلمة المرور لتتوافق مع نظام الحماية في صفحة Login
+$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+
+$sql = "INSERT INTO users (username, password, role) VALUES (?, ?, ?)";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("sss", $username, $hashed_password, $role);
+
+if ($stmt->execute()) {
+    echo "✅ تم إنشاء حساب الأدمن بنجاح!<br>";
+    echo "👤 اسم المستخدم: admin<br>";
+    echo "🔑 كلمة المرور: 123456";
+} else {
+    echo "❌ خطأ: " . $conn->error;
+}
+?>
